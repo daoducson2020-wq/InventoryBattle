@@ -2013,6 +2013,8 @@ GameObject:
   - component: {fileID: 905383783}
   - component: {fileID: 905383785}
   - component: {fileID: 905383786}
+  - component: {fileID: 905383788}
+  - component: {fileID: 905383787}
   m_Layer: 5
   m_Name: EnemySprite
   m_TagString: Untagged
@@ -2036,8 +2038,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 446.80066, y: -124}
-  m_SizeDelta: {x: 815.6387, y: 832}
+  m_AnchoredPosition: {x: 391.44, y: -68}
+  m_SizeDelta: {x: 981.41, y: 1187.8}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &905383785
 CanvasRenderer:
@@ -2067,7 +2069,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 4c26f765652c77441a52745cfe08858e, type: 3}
+  m_Sprite: {fileID: 4723107735738678597, guid: f5b7eb83ba1e85bfed6a592c1660b1de, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -2077,6 +2079,41 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &905383787
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 905383782}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df677d0775f9a5245b7a0cf51cc722cd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShopEndAnimation
+  animator1: {fileID: 905383788}
+--- !u!95 &905383788
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 905383782}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 3d3319ef5e78143419c93460a7722540, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &1032754510
 GameObject:
   m_ObjectHideFlags: 0
@@ -3710,7 +3747,7 @@ MonoBehaviour:
   gameManager: {fileID: 1329857063}
   mobSpawner: {fileID: 0}
   hitResponse: {fileID: 1639245501}
-  animator: {fileID: 0}
+  animator: {fileID: 905383788}
 --- !u!114 &1639245500
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5202,11 +5239,12 @@ MonoBehaviour:
   enemyGrid: {fileID: 1639245498}
   enemyHealth: {fileID: 1639245499}
   enemyInventory: {fileID: 557529802}
-  enemyImage: {fileID: 905383786}
+  enemyAnimator: {fileID: 905383788}
   enemyConfigJson: {fileID: 4900000, guid: 556c5e17c0b62074a851ff360ba99e47, type: 3}
-  enemyImages:
-  - {fileID: 21300000, guid: 4c26f765652c77441a52745cfe08858e, type: 3}
-  - {fileID: 21300000, guid: 72e98f36e32801e49ac9c4f58a4c9a77, type: 3}
+  tier1EnemyAnimators:
+  - {fileID: 9100000, guid: d9ceea1d045fd3740b4023aa24e20bac, type: 2}
+  tier2EnemyAnimators:
+  - {fileID: 9100000, guid: 3d3319ef5e78143419c93460a7722540, type: 2}
 --- !u!4 &1998517503
 Transform:
   m_ObjectHideFlags: 0

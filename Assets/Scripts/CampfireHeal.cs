@@ -5,7 +5,8 @@ using UnityEngine.UI;
 public class CampfireHeal : MonoBehaviour
 {
     [SerializeField] private Health playerHealth;
-    [SerializeField] private Animator animator;
+    [SerializeField] private Animator animator1;
+    [SerializeField] private Animator animator2;
     [SerializeField] private Button healButton;
     [SerializeField] private float clickDelay = 2f;
 
@@ -47,19 +48,21 @@ public class CampfireHeal : MonoBehaviour
         {
             healButton.interactable = false;
         }
-        if (animator != null)
+        if (animator1 != null || animator2 != null)
         {
-            animator.SetTrigger("Heal");
-            animator.SetBool("isHealed", true);
+            animator1.SetTrigger("Heal");
+            animator2.SetTrigger("Heal");
+            animator1.SetBool("isHealed", true);
+            animator2.SetBool("isHealed", true);
         }
         playerHealth.Heal(playerHealth.MaxHealth * 60 / 100);
     }
 
     public void EndHealAnimation()
     {
-        if (animator != null)
+        if (animator1 != null)
         {
-            animator.SetBool("isHealed", false);
+            animator1.SetBool("isHealed", false);
         }
         gameObject.SetActive(false);
     }

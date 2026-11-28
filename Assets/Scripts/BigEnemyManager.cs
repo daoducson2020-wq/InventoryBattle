@@ -9,9 +9,10 @@ public class BigEnemyManager : MonoBehaviour
     [SerializeField] private ItemGrid enemyGrid;
     [SerializeField] private Health enemyHealth;
     [SerializeField] private GameObject enemyInventory;
-    [SerializeField] private Image enemyImage;
+    [SerializeField] private Animator enemyAnimator;
     [SerializeField] private TextAsset enemyConfigJson;
-    [SerializeField] private Sprite[] enemyImages;
+    [SerializeField] private RuntimeAnimatorController[] tier1EnemyAnimators;
+    [SerializeField] private RuntimeAnimatorController[] tier2EnemyAnimators;
 
     private bool isShow = false;
 
@@ -124,14 +125,14 @@ public class BigEnemyManager : MonoBehaviour
                 int rnd = Random.Range(0, 3); // 0: Assassin, 1: Ranger, 2: Grunt
                 Debug.Log("loadout: " + rnd);
                 selectedEnemy = data.enemyDatas[rnd];
-                enemyImage.GetComponent<Image>().sprite = enemyImages[0];
+                SetRandomEnemyAnimation(tier1EnemyAnimators);
                 targetGoldReward = 55;
             }
             else
             {
                 int rnd = Random.Range(3, data.enemyDatas.Count - 1); // 3: Paladin, 4: Hunter, 5: Marksman, 6: Berserker
                 selectedEnemy = data.enemyDatas[rnd];
-                enemyImage.GetComponent<Image>().sprite = enemyImages[1];
+                SetRandomEnemyAnimation(tier2EnemyAnimators);
                 targetGoldReward = 80;
             }
         }
@@ -162,5 +163,28 @@ public class BigEnemyManager : MonoBehaviour
                 reward.SetGoldReward(targetGoldReward);
             }
         }
+    }
+
+    private void SetRandomEnemyAnimation(RuntimeAnimatorController[] animators)
+    {
+        if (enemyAnimator == null)
+        {
+            enemyAnimator = GameObject.Find("EnemySprite")?.GetComponent<Animator>();
+        }
+        if (enemyAnimator == null || animators == null || animators.Length == 0) return;
+
+        List<RuntimeAnimatorController> validAnimators = new();
+        foreach (RuntimeAnimatorController controller in animators)
+        {
+            if (controller != null)
+            {
+                validAnimators.Add(controller);
+            }
+        }
+        if (validAnimators.Count == 0) return;
+
+        enemyAnimator.runtimeAnimatorController = validAnimators[Random.Range(0, validAnimators.Count)];
+        enemyAnimator.Rebind();
+        enemyAnimator.Update(0f);
     }
 }

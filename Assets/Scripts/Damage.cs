@@ -20,11 +20,11 @@ public class Damage : MonoBehaviour
 
     private void Start()
     {
-        if (SceneManager.GetActiveScene().name != "ShopScene" || SceneManager.GetActiveScene().name != "TreasureScene")
+        string sceneName = SceneManager.GetActiveScene().name;
+        if (sceneName != "ShopScene" && sceneName != "TreasureScene")
         {
             IdentifySelfTag();
         }
-        animator = GameObject.Find("PlayerSprite")?.GetComponent<Animator>();
         CheckScene();
     }
 
@@ -52,8 +52,11 @@ public class Damage : MonoBehaviour
                 {
                     SoundManager.Instance.PlaySound(itemData.AttackSound.ToString());
                 }
-                animator.SetBool("isAttacking", true);
-                animator.SetTrigger("Attack");
+                if (animator != null)
+                {
+                    animator.SetBool("isAttacking", true);
+                    animator.SetTrigger("Attack");
+                }
                 target.TakeDamage(itemData.Damage);
             }
             if (itemData.HealAmount > 0 && selfHealth != null && cooldownTime >= itemData.AttackRate)
@@ -104,6 +107,7 @@ public class Damage : MonoBehaviour
             case "Player":
                 target = GameObject.FindGameObjectWithTag("Enemy")?.GetComponent<Health>();
                 selfHealth = GetComponentInParent<Health>();
+                animator = GameObject.Find("PlayerSprite")?.GetComponent<Animator>();
                 playerWallet = PlayerWallet.Instance != null
                     ? PlayerWallet.Instance
                     : transform.parent.GetComponentInChildren<PlayerWallet>();
@@ -111,6 +115,7 @@ public class Damage : MonoBehaviour
             case "Enemy":
                 target = GameObject.FindGameObjectWithTag("Player")?.GetComponent<Health>();
                 selfHealth = GetComponentInParent<Health>();
+                animator = GameObject.Find("EnemySprite")?.GetComponent<Animator>();
                 break;
         }
     }

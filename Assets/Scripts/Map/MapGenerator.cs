@@ -218,27 +218,6 @@ public class MapGenerator : MonoBehaviour
                 room.type = RoomType.MiniBoss;
         }
 
-        // foreach (Room room in mapData[1])
-        // {
-        //     if (room.nextRooms.Count > 0)
-        //         room.type = RoomType.Campfire;
-        // }
-        // foreach (Room room in mapData[2])
-        // {
-        //     if (room.nextRooms.Count > 0)
-        //         room.type = RoomType.Treasure;
-        // }
-        // foreach (Room room in mapData[3])
-        // {
-        //     if (room.nextRooms.Count > 0)
-        //         room.type = RoomType.Shop;
-        // }
-        // foreach (Room room in mapData[4])
-        // {
-        //     if (room.nextRooms.Count > 0)
-        //         room.type = RoomType.MiniBoss;
-        // }
-
         // Luật 3: Tầng áp chót (Tầng 13) trước Boss luôn là Campfire 
         foreach (Room room in mapData[FLOORS - 2])
         {
@@ -287,7 +266,7 @@ public class MapGenerator : MonoBehaviour
             campfireBelow4 = isCampfire && roomToSet.row < 3;
             consecutiveCampfire = isCampfire && hasCampfireParent;
             consecutiveShop = isShop && hasShopParent;
-            consecutiveMiniBoss = isMiniBoss && (hasMiniBossParent || roomToSet.row < 3 || roomToSet.row == 7);
+            consecutiveMiniBoss = isMiniBoss && (hasMiniBossParent || roomToSet.row < 2);
             campfireOn13 = isCampfire && roomToSet.row == 12;
         }
 

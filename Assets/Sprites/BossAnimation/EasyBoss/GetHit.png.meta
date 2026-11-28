@@ -3,40 +3,40 @@ guid: 84a432ca5eee3823a9540d48ea14ec57
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 4339862338236581144
-    second: GetHit_00
+      213: -1601325826436931933
+    second: GetHit_0
   - first:
-      213: -778369276610065357
-    second: GetHit_01
+      213: 896035733603888967
+    second: GetHit_1
   - first:
-      213: -7451991977437870607
-    second: GetHit_02
+      213: 4420394089596158971
+    second: GetHit_2
   - first:
-      213: -1900073701730509578
-    second: GetHit_03
+      213: -7025445693010927774
+    second: GetHit_3
   - first:
-      213: -3327035872156220098
-    second: GetHit_04
+      213: 3976849352471511294
+    second: GetHit_4
   - first:
-      213: 7625258464458996949
-    second: GetHit_05
+      213: 4273682193289183830
+    second: GetHit_5
   - first:
-      213: 2434624930952442588
-    second: GetHit_06
+      213: -7333564611014992058
+    second: GetHit_6
   - first:
-      213: 679594294751619604
-    second: GetHit_07
+      213: -2186807591475543208
+    second: GetHit_7
   - first:
-      213: 7727493117830799554
-    second: GetHit_08
+      213: 6575425370384589028
+    second: GetHit_8
   - first:
-      213: -3780143546268686337
-    second: GetHit_09
+      213: 5430147184483934872
+    second: GetHit_9
   - first:
-      213: 6567966322467993524
+      213: -4516258074845383289
     second: GetHit_10
   - first:
-      213: 4369853344081992012
+      213: -3481811220682207033
     second: GetHit_11
   externalObjects: {}
   serializedVersion: 13
@@ -70,7 +70,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -81,7 +81,7 @@ TextureImporter:
   compressionQuality: 50
   spriteMode: 2
   spriteExtrude: 1
-  spriteMeshType: 1
+  spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
   spritePixelsToUnits: 100
@@ -123,7 +123,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 0
+    textureCompression: 1
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -136,7 +136,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 0
+    textureCompression: 1
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -148,7 +148,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: GetHit_00
+      name: GetHit_0
       rect:
         serializedVersion: 2
         x: 0
@@ -163,14 +163,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 62374d1b06bef8bb0800000000000000
-      internalID: 4339862338236581144
+      spriteID: 3ae519125a2f6c9e0800000000000000
+      internalID: -1601325826436931933
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: GetHit_01
+      name: GetHit_1
       rect:
         serializedVersion: 2
         x: 512
@@ -185,14 +185,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 281f521b501244e50800000000000000
-      internalID: -778369276610065357
+      spriteID: 74f248790cb5f6c00800000000000000
+      internalID: 896035733603888967
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: GetHit_02
+      name: GetHit_2
       rect:
         serializedVersion: 2
         x: 1024
@@ -207,14 +207,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: e978335377388eab0800000000000000
-      internalID: -7451991977437870607
+      spriteID: bf38d951105685d30800000000000000
+      internalID: 4420394089596158971
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: GetHit_03
+      name: GetHit_3
       rect:
         serializedVersion: 2
         x: 1536
@@ -229,14 +229,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: edf31d653ab1e3e60800000000000000
-      internalID: -1900073701730509578
+      spriteID: 26f19475d5a908e90800000000000000
+      internalID: -7025445693010927774
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: GetHit_04
+      name: GetHit_4
       rect:
         serializedVersion: 2
         x: 0
@@ -251,14 +251,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: c8860000c6cee76b0800000000000000
-      internalID: -3327035872156220098
+      spriteID: ef08e437a6b903730800000000000000
+      internalID: 3976849352471511294
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: GetHit_05
+      name: GetHit_5
       rect:
         serializedVersion: 2
         x: 512
@@ -273,14 +273,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 94e7178b3881fac30800000000000000
-      internalID: 7625258464458996949
+      spriteID: 6520ae5df4b2f4b30800000000000000
+      internalID: 4273682193289183830
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: GetHit_06
+      name: GetHit_6
       rect:
         serializedVersion: 2
         x: 1024
@@ -295,14 +295,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 0cf239bfe5d3b3c80800000000000000
-      internalID: 2434624930952442588
+      spriteID: 64f531757d1f93a90800000000000000
+      internalID: -7333564611014992058
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: GetHit_07
+      name: GetHit_7
       rect:
         serializedVersion: 2
         x: 1536
@@ -317,14 +317,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 5ca01aaad7a0f9360800000000000000
-      internalID: 679594294751619604
+      spriteID: 85309fde416e6a1e0800000000000000
+      internalID: -2186807591475543208
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: GetHit_08
+      name: GetHit_8
       rect:
         serializedVersion: 2
         x: 0
@@ -339,14 +339,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 5849d9853bd77d740800000000000000
-      internalID: 7727493117830799554
+      spriteID: 4e06dd8498a904b50800000000000000
+      internalID: 6575425370384589028
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: GetHit_09
+      name: GetHit_9
       rect:
         serializedVersion: 2
         x: 512
@@ -361,8 +361,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 037bbba85bce06550800000000000000
-      internalID: -3780143546268686337
+      spriteID: 892a0491812cb5b40800000000000000
+      internalID: 5430147184483934872
       vertices: []
       indices: 
       edges: []
@@ -383,8 +383,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 9614dd3c13aa60fa0800000000000000
-      internalID: 6567966322467993524
+      spriteID: 785f9d685370351c0800000000000000
+      internalID: -4516258074845383289
       vertices: []
       indices: 
       edges: []
@@ -405,8 +405,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: d4cc8638cc2f8b070800000000000000
-      internalID: 4369853344081992012
+      spriteID: 7c09448642f1eafc0800000000000000
+      internalID: -3481811220682207033
       vertices: []
       indices: 
       edges: []
@@ -415,7 +415,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 6e1b93be7a246d895e7ac1589c5cf3fa
+    spriteID: 06bff95bd29e6e241b01a5ed96fcf233
     internalID: 0
     vertices: []
     indices: 
@@ -425,20 +425,20 @@ TextureImporter:
     spriteCustomMetadata:
       entries:
       - key: SpriteEditor.SliceSettings
-        value: '{"sliceOnImport":false,"gridCellCount":{"x":4.0,"y":3.0},"gridSpriteSize":{"x":512.0,"y":576.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":4.0,"y":3.0},"gridSpriteSize":{"x":512.0,"y":576.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
-      GetHit_00: 4339862338236581144
-      GetHit_01: -778369276610065357
-      GetHit_02: -7451991977437870607
-      GetHit_03: -1900073701730509578
-      GetHit_04: -3327035872156220098
-      GetHit_05: 7625258464458996949
-      GetHit_06: 2434624930952442588
-      GetHit_07: 679594294751619604
-      GetHit_08: 7727493117830799554
-      GetHit_09: -3780143546268686337
-      GetHit_10: 6567966322467993524
-      GetHit_11: 4369853344081992012
+      GetHit_0: -1601325826436931933
+      GetHit_1: 896035733603888967
+      GetHit_10: -4516258074845383289
+      GetHit_11: -3481811220682207033
+      GetHit_2: 4420394089596158971
+      GetHit_3: -7025445693010927774
+      GetHit_4: 3976849352471511294
+      GetHit_5: 4273682193289183830
+      GetHit_6: -7333564611014992058
+      GetHit_7: -2186807591475543208
+      GetHit_8: 6575425370384589028
+      GetHit_9: 5430147184483934872
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

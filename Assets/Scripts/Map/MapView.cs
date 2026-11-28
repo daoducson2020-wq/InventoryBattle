@@ -3,11 +3,11 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
-using UnityEngine.UI; // 1. Thêm thư viện quản lý Scene
+using UnityEngine.UI; 
 
 public class MapView : MonoBehaviour
 {
-    public static MapView Instance { get; private set; } // Singleton giữ bản đồ xuyên Scene
+    public static MapView Instance { get; private set; }
 
     [Header("Scene Names (Scene Name in Build Settings)")]
     [SerializeField] private string mapSceneName = "MapScene";
@@ -32,7 +32,10 @@ public class MapView : MonoBehaviour
     [SerializeField] private LineRenderer mapLinePrefab;
 
     [Header("Other Settings")]
-    [SerializeField] private float scrollSpeed = 15f;
+    [SerializeField] private float scrollStep = 2f;
+    [SerializeField] private float maxScrollPerFrame = 4f;
+    [SerializeField] private float maxScrollLead = 6f;
+    [SerializeField] private float scrollSmoothTime = 0.08f;
 
     private List<List<Room>> mapData = new List<List<Room>>();
     private List<MapRoom> spawnedRooms = new List<MapRoom>();
@@ -46,6 +49,7 @@ public class MapView : MonoBehaviour
     private float savedCameraY = 0f; // Lưu vị trí cuộn Camera trước khi chuyển Scene
     private Vector3 camPos;
     private Vector3 camVelocity;
+    private bool isAutoFocusing = false;
 
     private void Awake()
     {
@@ -58,7 +62,7 @@ public class MapView : MonoBehaviour
         Instance = this;
         DontDestroyOnLoad(gameObject);
 
-        maxCameraY = MapGenerator.Y_DIST * (MapGenerator.FLOORS - 1);
+        maxCameraY = MapGenerator.Y_DIST * MapGenerator.FLOORS;
     }
 
     private void OnEnable()
@@ -114,14 +118,8 @@ public class MapView : MonoBehaviour
             GenerateNewMap();
             UnlockFloor(0);
         }
-        if (mapCamera != null)
-        {
-            Vector3 currentCamPos = mapCamera.transform.position;
-            currentCamPos.y = savedCameraY;
-            mapCamera.transform.position = currentCamPos;
-            camPos = currentCamPos;
-            camVelocity = Vector3.zero;
-        }
+
+        JumpToAvailableNode();
     }
 
     // 3. Tự động xử lý khi chuyển qua lại giữa MapScene và các Scene màn chơi
@@ -146,15 +144,6 @@ public class MapView : MonoBehaviour
                 UnlockFloor(0);
             }
 
-            if (mapCamera != null)
-            {
-                Vector3 currentCamPos = mapCamera.transform.position;
-                currentCamPos.y = savedCameraY; // Khôi phục đúng vị trí cuộn trước đó
-                mapCamera.transform.position = currentCamPos;
-                camPos = currentCamPos;
-                camVelocity = Vector3.zero;
-            }
-
             // Hiện lại bản đồ và mở khóa các Node nối tiếp từ phòng vừa hoàn thành
             visualsContainer.gameObject.SetActive(true);
             if (LastRoom != null)
@@ -165,6 +154,9 @@ public class MapView : MonoBehaviour
             {
                 UnlockFloor(0);
             }
+
+            // Tự động nhảy Camera đưa Node có thể chọn hiện tại vào giữa màn hình
+            JumpToAvailableNode();
             AutoSave();
         }
         else
@@ -206,17 +198,131 @@ public class MapView : MonoBehaviour
 
     private void HandleCameraScroll()
     {
-        if (mapCamera == null) return;
+        if (mapCamera == null || Time.timeScale == 0f) return;
 
-        float scrollInput = Input.GetAxis("Mouse ScrollWheel");
-        if (Mathf.Abs(scrollInput) > 0.001f)
+        float currentCamY = mapCamera.transform.position.y;
+        float scrollDelta = Input.mouseScrollDelta.y;
+        if (Mathf.Abs(scrollDelta) > 0.001f)
         {
-            camPos.y += scrollInput * scrollSpeed * Time.deltaTime;
+            if (isAutoFocusing)
+            {
+                camPos.y = currentCamY;
+                camVelocity = Vector3.zero;
+                isAutoFocusing = false;
+            }
+
+            float step = Mathf.Clamp(scrollDelta * scrollStep, -maxScrollPerFrame, maxScrollPerFrame);
+
+            // Đổi chiều cuộn thì dừng quán tính cũ ngay lập tức
+            if ((camPos.y - currentCamY) * step < 0f)
+            {
+                camPos.y = currentCamY;
+                camVelocity = Vector3.zero;
+            }
+
+            float minTargetY = Mathf.Max(minCameraY, currentCamY - maxScrollLead);
+            float maxTargetY = Mathf.Min(maxCameraY, currentCamY + maxScrollLead);
+            camPos.y = Mathf.Clamp(camPos.y + step, minTargetY, maxTargetY);
             camPos.y = Mathf.Clamp(camPos.y, minCameraY, maxCameraY);
         }
+        else if (isAutoFocusing && Mathf.Abs(currentCamY - camPos.y) < 0.05f)
+        {
+            isAutoFocusing = false;
+        }
+
+        float smoothTime = isAutoFocusing ? Mathf.Max(scrollSmoothTime, 0.15f) : scrollSmoothTime;
         Vector3 newPos = new(mapCamera.transform.position.x, camPos.y, mapCamera.transform.position.z);
-        mapCamera.transform.position = Vector3.SmoothDamp(mapCamera.transform.position, newPos, ref camVelocity, 0.1f);
+        mapCamera.transform.position = Vector3.SmoothDamp(
+            mapCamera.transform.position,
+            newPos,
+            ref camVelocity,
+            smoothTime,
+            Mathf.Infinity,
+            Time.unscaledDeltaTime
+        );
         savedCameraY = camPos.y;
+    }
+
+    private bool TryGetAvailableNodeCenterY(out float targetY)
+    {
+        float sumY = 0f;
+        int count = 0;
+
+        foreach (MapRoom mapRoom in spawnedRooms)
+        {
+            if (mapRoom != null && mapRoom.Available)
+            {
+                sumY += mapRoom.transform.position.y;
+                count++;
+            }
+        }
+
+        if (count > 0)
+        {
+            targetY = sumY / count;
+            return true;
+        }
+
+        if (LastRoom != null)
+        {
+            float baseY = roomsContainer != null ? roomsContainer.position.y : 0f;
+            targetY = baseY + LastRoom.position.y;
+            return true;
+        }
+
+        targetY = minCameraY;
+        return false;
+    }
+
+    // Nhảy ngay lập tức đưa các Node hiện tại có thể chọn vào chính giữa màn hình
+    [ContextMenu("Jump To Available Node")]
+    public void JumpToAvailableNode()
+    {
+        if (Instance != null && Instance != this)
+        {
+            Instance.JumpToAvailableNode();
+            return;
+        }
+
+        TryGetAvailableNodeCenterY(out float targetY);
+        targetY = Mathf.Clamp(targetY, minCameraY, maxCameraY);
+
+        savedCameraY = targetY;
+        camPos.y = targetY;
+        camVelocity = Vector3.zero;
+        isAutoFocusing = false;
+
+        if (mapCamera == null)
+        {
+            mapCamera = Camera.main;
+        }
+
+        if (mapCamera != null)
+        {
+            Vector3 currentCamPos = mapCamera.transform.position;
+            currentCamPos.y = targetY;
+            mapCamera.transform.position = currentCamPos;
+            camPos = currentCamPos;
+        }
+    }
+
+    // Cuộn mượt tự động đưa các Node hiện tại có thể chọn vào chính giữa màn hình (gắn vào Button UI nếu cần)
+    [ContextMenu("Smooth Focus Available Node")]
+    public void SmoothFocusAvailableNode()
+    {
+        if (Instance != null && Instance != this)
+        {
+            Instance.SmoothFocusAvailableNode();
+            return;
+        }
+
+        TryGetAvailableNodeCenterY(out float targetY);
+        targetY = Mathf.Clamp(targetY, minCameraY, maxCameraY);
+
+        savedCameraY = targetY;
+        camPos.y = targetY;
+        camVelocity = Vector3.zero;
+        isAutoFocusing = true;
     }
 
     // --- KHI NGƯỜI CHƠI CLICK CHỌN 1 NODE ---
@@ -316,6 +422,7 @@ public class MapView : MonoBehaviour
         {
             GenerateNewMap();
             UnlockFloor(0);
+            JumpToAvailableNode();
             return;
         }
 
@@ -342,24 +449,13 @@ public class MapView : MonoBehaviour
         if (FloorsClimbed == 0 || LastRoom == null)
         {
             UnlockFloor(0);
-            savedCameraY = 0f;
         }
         else
         {
             UnlockNextRooms();
-            savedCameraY = Mathf.Clamp(LastRoom.position.y, minCameraY, maxCameraY);
         }
 
-        camPos.y = savedCameraY;
-        camVelocity = Vector3.zero;
-
-        if (mapCamera != null)
-        {
-            Vector3 currentCamPos = mapCamera.transform.position;
-            currentCamPos.y = savedCameraY;
-            mapCamera.transform.position = currentCamPos;
-            camPos = currentCamPos;
-        }
+        JumpToAvailableNode();
     }
 
     public static List<MapFloorSaveData> ConvertToSaveMapData(List<List<Room>> sourceMap)

@@ -20,4 +20,8 @@ public class ShopEndAnimation : MonoBehaviour
     {
         animator1.SetBool("isAttacked",false);
     }
+    public void HealDone()
+    {
+        animator1.SetBool("isHealed", false);
+    }
 }

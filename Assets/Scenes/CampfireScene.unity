@@ -421,7 +421,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CampfireHeal
   playerHealth: {fileID: 1839551226}
-  animator: {fileID: 704304604}
+  animator1: {fileID: 704304604}
+  animator2: {fileID: 1839551227}
   healButton: {fileID: 1682519644}
   clickDelay: 0.5
 --- !u!95 &704304604
@@ -1327,6 +1328,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8678115859334460019, guid: 83e322049fc89f04c95cecd6ca2a0cb1, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0.479
+      objectReference: {fileID: 0}
+    - target: {fileID: 8678115859334460019, guid: 83e322049fc89f04c95cecd6ca2a0cb1, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8678115859334460019, guid: 83e322049fc89f04c95cecd6ca2a0cb1, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0.479
+      objectReference: {fileID: 0}
     - target: {fileID: 9001120501717012462, guid: 83e322049fc89f04c95cecd6ca2a0cb1, type: 3}
       propertyPath: m_Layer
       value: 26
@@ -1342,6 +1355,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 9001120501717012462, guid: 83e322049fc89f04c95cecd6ca2a0cb1, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1839551227}
+    - targetCorrespondingSourceObject: {fileID: 9001120501717012462, guid: 83e322049fc89f04c95cecd6ca2a0cb1, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1839551228}
   m_SourcePrefab: {fileID: 100100000, guid: 83e322049fc89f04c95cecd6ca2a0cb1, type: 3}
 --- !u!224 &1721782413 stripped
 RectTransform:
@@ -1574,6 +1590,19 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &1839551228
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1721782414}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df677d0775f9a5245b7a0cf51cc722cd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShopEndAnimation
+  animator1: {fileID: 1839551227}
 --- !u!1 &2030737644
 GameObject:
   m_ObjectHideFlags: 0

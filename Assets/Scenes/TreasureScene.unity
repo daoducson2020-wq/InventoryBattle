@@ -14487,7 +14487,7 @@ MonoBehaviour:
   tooltipUI: {fileID: 31409957}
   canvasTransform: {fileID: 1835798781}
   animator1: {fileID: 0}
-  animator2: {fileID: 0}
+  animator2: {fileID: 1233442581}
   animator3: {fileID: 0}
   gameManager: {fileID: 432771748}
 --- !u!114 &2030737649
