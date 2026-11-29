@@ -129,9 +129,12 @@ public class GameManager : MonoBehaviour
         SavePlayerRecord();
         if (pauseMenu != null) pauseMenu.SetActive(false);
         if (winStagePanel != null) winStagePanel.SetActive(false);
-        if (gameOverPanel != null) gameOverPanel.SetActive(true);
-        Time.timeScale = 0f;
-        gameOverPanel.GetComponent<ResultUI>().DeathResultText();
+        StartCoroutine(PlayDefeatMusic());
+        if (gameOverPanel != null)
+        {
+            gameOverPanel.SetActive(true);
+            gameOverPanel.GetComponent<ResultUI>().DeathResultText();
+        }
         saveSystem.DeleteSave();
     }
 
@@ -298,6 +301,15 @@ public class GameManager : MonoBehaviour
         MusicManager.Instance.StopPlayMusic();
         yield return new WaitForSeconds(.2f);
         SoundManager.Instance.PlayVictory();
+        yield return new WaitForSeconds(.1f);
+        Time.timeScale = 0f;
+    }
+
+    IEnumerator PlayDefeatMusic()
+    {
+        MusicManager.Instance.StopPlayMusic();
+        yield return new WaitForSeconds(.2f);
+        SoundManager.Instance.PlayDie();
         yield return new WaitForSeconds(.1f);
         Time.timeScale = 0f;
     }

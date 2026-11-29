@@ -159,15 +159,21 @@ public class Health : MonoBehaviour
                 }
                 break;
         }
-        if (animator != null)
-        {
-            animator.SetBool("isAttacked", true);
-            animator.SetTrigger("Attacked");
-        }
         SaveHealth();
         RefreshHealthUI();
-        if (currentHealth == 0) Die();
-        else AutoUseHealthPotions();
+        if (currentHealth == 0)
+        {
+            Die();
+        }
+        else
+        {
+            if (animator != null)
+            {
+                animator.SetBool("isAttacked", true);
+                animator.SetTrigger("Attacked");
+            }
+            AutoUseHealthPotions();
+        }
     }
 
     // Player only: while HP < 50% of max, consume potions one by one (grid order).
@@ -194,8 +200,6 @@ public class Health : MonoBehaviour
         }
         if (CompareTag("Player"))
         {
-            MusicManager.Instance.StopPlayMusic();
-            SoundManager.Instance.PlayDie();
             gameManager.GameOver();
         }
         else if (CompareTag("Enemy"))
